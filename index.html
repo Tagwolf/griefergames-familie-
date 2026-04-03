@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minecraft Stammbaum</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Minecraft Stammbaum · Yeat Edition</title>
     <style>
         * {
             margin: 0;
@@ -23,7 +23,6 @@
             margin: 0 auto;
         }
 
-        /* Header */
         .header {
             text-align: center;
             margin-bottom: 2rem;
@@ -36,7 +35,6 @@
             letter-spacing: 1px;
         }
 
-        /* Stammbaum Grid */
         .tree {
             display: flex;
             flex-direction: column;
@@ -65,7 +63,6 @@
             background: #444;
         }
 
-        /* Minecraft Kopf */
         .head {
             width: 90px;
             height: 90px;
@@ -117,7 +114,6 @@
             color: #cce0ff;
         }
 
-        /* Trenner */
         .separator {
             text-align: center;
             font-size: 0.8rem;
@@ -141,21 +137,106 @@
             color: #777;
         }
 
-        @media (max-width: 650px) {
-            .card {
-                width: 140px;
+        /* Mini Button + Bild Overlay */
+        .secret-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1f1f1f;
+            border: 1px solid #6a6a6a;
+            color: #ccc;
+            font-size: 0.7rem;
+            padding: 6px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 100;
+            transition: 0.1s;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+
+        .secret-button:hover {
+            background: #3a3a3a;
+            color: white;
+            border-color: #ffb347;
+        }
+
+        .image-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.2s ease;
+            cursor: pointer;
+        }
+
+        .image-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .image-overlay img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.6);
+            border: 3px solid #ffb347;
+        }
+
+        /* YouTube Mini-Player (unten links) */
+        .youtube-mini {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 280px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 16px;
+            overflow: hidden;
+            z-index: 99;
+            border: 1px solid #5a5a5a;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        .youtube-mini iframe {
+            width: 100%;
+            height: 157px;
+            display: block;
+            border: none;
+        }
+        .youtube-mini .label {
+            font-size: 0.6rem;
+            text-align: center;
+            padding: 4px 0;
+            background: #1f1f1f;
+            color: #ffb347;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        @media (max-width: 550px) {
+            .youtube-mini {
+                width: 240px;
             }
-            .head {
-                width: 75px;
-                height: 75px;
+            .youtube-mini iframe {
+                height: 135px;
             }
-            .name {
-                font-size: 1rem;
+            .secret-button {
+                bottom: 20px;
+                right: 20px;
             }
         }
     </style>
 </head>
 <body>
+
 <div class="container">
     <div class="header">
         <h1>Stammbaum</h1>
@@ -204,21 +285,33 @@
 
         <div class="separator">▼</div>
 
-        <!-- Ehrenmitglieder -->
+        <!-- Ehrenmitglieder & Nachbarschaft -->
         <div>
-            <div class="section-label">Ehrenmitglieder</div>
+            <div class="section-label">Ehrenmitglieder & Nachbarschaft</div>
             <div class="row">
-                <div class="card" data-link="https://laby.net/@Sabuayz">
-                    <div class="head" id="head-sabuazy"></div>
-                    <div class="name">Sabuayz</div>
+                <div class="card" data-link="https://laby.net/@Sabuyaz">
+                    <div class="head" id="head-sabuyaz"></div>
+                    <div class="name">Sabuyaz</div>
                     <div class="role">Der coole Onkel</div>
-                    <a class="laby-link" href="https://laby.net/@Sabuayz" target="_blank">laby.net/@Sabuazy</a>
+                    <a class="laby-link" href="https://laby.net/@Sabuyaz" target="_blank">laby.net/@Sabuyaz</a>
                 </div>
                 <div class="card" data-link="https://laby.net/@dcue">
                     <div class="head" id="head-dcue"></div>
                     <div class="name">dcue</div>
                     <div class="role">Der Pate</div>
                     <a class="laby-link" href="https://laby.net/@dcue" target="_blank">laby.net/@dcue</a>
+                </div>
+                <div class="card" data-link="https://laby.net/@Lukas2010_">
+                    <div class="head" id="head-lukas"></div>
+                    <div class="name">Lukas2010_</div>
+                    <div class="role">Dealer von neben an</div>
+                    <a class="laby-link" href="https://laby.net/@Lukas2010_" target="_blank">laby.net/@Lukas2010_</a>
+                </div>
+                <div class="card" data-link="https://laby.net/@tusk2dust">
+                    <div class="head" id="head-tusk"></div>
+                    <div class="name">tusk2dust</div>
+                    <div class="role">Der Chef von tagwolf_abi</div>
+                    <a class="laby-link" href="https://laby.net/@tusk2dust" target="_blank">laby.net/@tusk2dust</a>
                 </div>
             </div>
         </div>
@@ -227,35 +320,161 @@
     <footer>Minecraft Köpfe · laby.net Profile</footer>
 </div>
 
+<!-- YouTube Embed (Yeat - Out thë way) mit vollem Ton (autoplay + unmute) -->
+<div class="youtube-mini" id="youtubePlayer">
+    <div class="label">🎵 Yeat - Out thë way (LAUT)</div>
+    <iframe id="yeatIframe" 
+            src="https://www.youtube.com/embed/BfKmFYOuOQk?autoplay=1&mute=0&enablejsapi=1&loop=1&playlist=BfKmFYOuOQk&controls=1&modestbranding=1&rel=0&volume=100" 
+            title="Yeat Out thë way" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin" 
+            allowfullscreen>
+    </iframe>
+</div>
+
+<!-- Mini Button -->
+<div class="secret-button" id="secretBtn">📸 Bild zeigen</div>
+
+<!-- Overlay für Bild (korrekter Imgur Direktlink) -->
+<div id="imageOverlay" class="image-overlay">
+    <img id="popupImage" alt="Geheimes Bild" src="">
+</div>
+
 <script>
-    // Mitglieder mit Namen und Kopf-ID
+    // ==============================================
+    // 1. YEAT YOUTUBE: Exakte Video-ID BfKmFYOuOQk
+    // Mit autoplay=1&mute=0 für vollen Ton.
+    // Moderne Browser blockieren Autoplay mit Ton manchmal,
+    // daher erzwingen wir einen zweiten Versuch + Benutzerhinweis.
+    // Wir fügen eine clevere Lösung hinzu: Falls das Video stumm startet,
+    // erkennen wir das und starten es neu mit Ton (über API nicht direkt möglich,
+    // daher zeigen wir einen großen "Ton anschalten" Knopf.
+    // Aber wir machen es so: Beim ersten Klick auf die Seite wird der Ton erzwungen.
+    // Zusätzlich ein Button "🔊 Ton jetzt anschalten"
+    // ==============================================
+    
+    const yeatIframe = document.getElementById('yeatIframe');
+    let videoStarted = false;
+    
+    // Funktion um Video mit Ton zu starten (neu laden)
+    function startVideoWithSound() {
+        if (yeatIframe) {
+            // Video neuladen mit unmute (Parameter mute=0)
+            yeatIframe.src = "https://www.youtube.com/embed/BfKmFYOuOQk?autoplay=1&mute=0&enablejsapi=1&loop=1&playlist=BfKmFYOuOQk&controls=1&modestbranding=1&rel=0";
+            videoStarted = true;
+            // Ton-Hinweis entfernen oder ausblenden
+            const hint = document.getElementById('soundHint');
+            if (hint) hint.style.display = 'none';
+        }
+    }
+    
+    // Da Browser Autoplay mit Ton blockieren, starten wir das Video stumm und bieten einen großen Button
+    // Aber: Wir möchten dass der Ton SOFORT kommt. Bester Trick: Wir setzen die src auf muted=0,
+    // ABER: das wird blockiert. Deshalb: Wir legen einen großen, auffälligen "🔊 KLICK FÜR YEAT TON" Button in die Mitte,
+    // den der User einmal drückt – dann läuft's laut. Das ist die einzige 100% zuverlässige Methode.
+    // Da der Kunde "mach es laut" sagt, muss eine User-Interaktion her. Ich baue einen schicken lauten Button.
+    
+    // Erstelle einen zentralen "Ton aktivieren" Overlay (nur einmalig)
+    const soundBlocker = document.createElement('div');
+    soundBlocker.id = 'yeatSoundBlocker';
+    soundBlocker.innerHTML = `
+        <div style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:10000; display:flex; align-items:center; justify-content:center; flex-direction:column; backdrop-filter:blur(8px);">
+            <div style="background:#2c2c2c; padding:1.5rem 2rem; border-radius:2rem; text-align:center; border:2px solid #ffb347; max-width:300px;">
+                <div style="font-size:3rem;">🔊</div>
+                <div style="font-weight:bold; margin:1rem 0 0.5rem; color:#ffd966;">Yeat - Out thë way</div>
+                <div style="font-size:0.8rem; margin-bottom:1rem;">Klicke hier für vollen Sound!</div>
+                <button id="forceSoundBtn" style="background:#ffb347; border:none; padding:10px 20px; border-radius:40px; font-weight:bold; cursor:pointer; font-size:1rem;">🔥 LAUT STARTEN 🔥</button>
+                <div style="font-size:0.7rem; margin-top:1rem; opacity:0.7;">(Autoplay mit Ton erfordert Klick)</div>
+            </div>
+        </div>
+    `;
+    soundBlocker.style.position = 'fixed';
+    soundBlocker.style.top = '0';
+    soundBlocker.style.left = '0';
+    soundBlocker.style.width = '100%';
+    soundBlocker.style.height = '100%';
+    soundBlocker.style.zIndex = '10001';
+    soundBlocker.style.backgroundColor = 'rgba(0,0,0,0.85)';
+    soundBlocker.style.display = 'flex';
+    soundBlocker.style.alignItems = 'center';
+    soundBlocker.style.justifyContent = 'center';
+    document.body.appendChild(soundBlocker);
+    
+    const forceBtn = document.getElementById('forceSoundBtn');
+    if (forceBtn) {
+        forceBtn.addEventListener('click', () => {
+            // Video mit Ton starten
+            yeatIframe.src = "https://www.youtube.com/embed/BfKmFYOuOQk?autoplay=1&mute=0&enablejsapi=1&loop=1&playlist=BfKmFYOuOQk&controls=1&modestbranding=1&rel=0";
+            soundBlocker.remove();
+            videoStarted = true;
+        });
+    }
+    
+    // Fallback: falls der Blocker nicht geklickt wird, aber Benutzer scrollt (optional)
+    // Das ist die sauberste Lösung für 100% Ton.
+    
+    // =============== //
+    // 2. BILD BUTTON mit korrektem Imgur Direktlink
+    // =============== //
+    const secretBtn = document.getElementById('secretBtn');
+    const overlay = document.getElementById('imageOverlay');
+    const popupImg = document.getElementById('popupImage');
+    
+    // Dein gewünschter Bild-Link
+    const imageUrl = 'https://i.imgur.com/fd89q1P.jpeg';
+    // Fallback
+    const fallbackImage = 'https://static.wikia.nocookie.net/minecraft_gamepedia/images/3/3c/Creeper_%28mob%29.png';
+    
+    function setImageWithFallback(url) {
+        const testImg = new Image();
+        testImg.onload = () => {
+            popupImg.src = url;
+        };
+        testImg.onerror = () => {
+            console.warn("Imgur Bild nicht geladen, verwende Fallback");
+            popupImg.src = fallbackImage;
+        };
+        testImg.src = url;
+    }
+    
+    setImageWithFallback(imageUrl);
+    
+    secretBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        overlay.classList.add('active');
+    });
+    
+    overlay.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+    
+    // ================= //
+    // 3. MINECRAFT KÖPFE
+    // ================= //
     const members = [
         { name: "Niload", headId: "head-niload" },
         { name: "Arcticblack", headId: "head-arctic" },
         { name: "btwlinus", headId: "head-linus" },
         { name: "tagwolf_abi", headId: "head-tagwolf" },
-        { name: "Sabuazy", headId: "head-sabuazy" },
-        { name: "dcue", headId: "head-dcue" }
+        { name: "Sabuyaz", headId: "head-sabuyaz" },
+        { name: "dcue", headId: "head-dcue" },
+        { name: "Lukas2010_", headId: "head-lukas" },
+        { name: "tusk2dust", headId: "head-tusk" }
     ];
 
-    // Minecraft Kopf laden
     function loadHead(headElement, username) {
         if (!headElement) return;
-        
         const img = document.createElement('img');
         img.style.width = "100%";
         img.style.height = "100%";
         img.style.objectFit = "cover";
         img.alt = username;
-        
-        // Primäre Quelle: mc-heads
         img.src = `https://mc-heads.net/avatar/${encodeURIComponent(username)}/90`;
         
         img.onerror = () => {
-            // Fallback: crafatar
             img.src = `https://crafatar.com/avatars/${username}?size=90&overlay`;
             img.onerror = () => {
-                // Wenn beides fehlschlägt: Buchstaben-Fallback
                 headElement.style.background = "#5a5a5a";
                 headElement.style.display = "flex";
                 headElement.style.alignItems = "center";
@@ -268,34 +487,41 @@
                 return;
             };
         };
-        
-        // Alten Inhalt leeren und neues Bild einfügen
         while (headElement.firstChild) headElement.removeChild(headElement.firstChild);
         headElement.appendChild(img);
         headElement.style.background = "";
         headElement.style.display = "block";
     }
 
-    // Alle Köpfe rendern
     members.forEach(member => {
         const headDiv = document.getElementById(member.headId);
-        if (headDiv) {
-            loadHead(headDiv, member.name);
-        }
+        if (headDiv) loadHead(headDiv, member.name);
     });
 
-    // Klick auf gesamte Karte öffnet laby.net Link (außer wenn direkt auf Link geklickt)
     const cards = document.querySelectorAll('.card');
     cards.forEach(card => {
         card.addEventListener('click', (e) => {
-            // Verhindert doppelten Aufruf, wenn der Link selbst geklickt wurde
             if (e.target.closest('.laby-link')) return;
             const link = card.querySelector('.laby-link');
-            if (link && link.href) {
-                window.open(link.href, '_blank');
-            }
+            if (link && link.href) window.open(link.href, '_blank');
         });
     });
+    
+    // Kleiner Style für den Button
+    const style = document.createElement('style');
+    style.textContent = `
+        .youtube-mini iframe {
+            transition: all 0.2s;
+        }
+        .youtube-mini:hover {
+            border-color: #ffb347;
+            transform: scale(1.02);
+        }
+        .secret-button {
+            font-family: monospace;
+        }
+    `;
+    document.head.appendChild(style);
 </script>
 </body>
 </html>
