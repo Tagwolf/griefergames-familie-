@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Stammbaum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #2a2a2a;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 2rem 1rem;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #d4d4d4;
+            letter-spacing: 1px;
+        }
+
+        /* Stammbaum Grid */
+        .tree {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #3a3a3a;
+            border-radius: 1rem;
+            padding: 1rem 0.8rem 1rem;
+            width: 160px;
+            text-align: center;
+            transition: transform 0.1s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            background: #444;
+        }
+
+        /* Minecraft Kopf */
+        .head {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 10px;
+            background: #4a4a4a;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #6a6a6a;
+        }
+
+        .head img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #f5e2b0;
+            margin-bottom: 4px;
+        }
+
+        .role {
+            font-size: 0.7rem;
+            background: #2c2c2c;
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            color: #bbbbbb;
+            font-weight: 500;
+        }
+
+        .laby-link {
+            display: inline-block;
+            background: #2c2c2c;
+            margin-top: 10px;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            text-decoration: none;
+            color: #aac8ff;
+            border: 1px solid #5a5a5a;
+        }
+
+        .laby-link:hover {
+            background: #3d3d3d;
+            color: #cce0ff;
+        }
+
+        /* Trenner */
+        .separator {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            margin: 0.2rem 0;
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #b0b0b0;
+            text-align: center;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #777;
+        }
+
+        @media (max-width: 650px) {
+            .card {
+                width: 140px;
+            }
+            .head {
+                width: 75px;
+                height: 75px;
+            }
+            .name {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Stammbaum</h1>
+    </div>
+
+    <div class="tree">
+        <!-- Eltern -->
+        <div>
+            <div class="section-label">Eltern</div>
+            <div class="row">
+                <div class="card" data-link="https://laby.net/@Niload">
+                    <div class="head" id="head-niload"></div>
+                    <div class="name">Niload</div>
+                    <div class="role">Der Papa</div>
+                    <a class="laby-link" href="https://laby.net/@Niload" target="_blank">laby.net/@Niload</a>
+                </div>
+                <div class="card" data-link="https://laby.net/@Arcticblack">
+                    <div class="head" id="head-arctic"></div>
+                    <div class="name">Arcticblack</div>
+                    <div class="role">Obdachloser Stiefvater</div>
+                    <a class="laby-link" href="https://laby.net/@Arcticblack" target="_blank">laby.net/@Arcticblack</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="separator">▼</div>
+
+        <!-- Kinder & Geschwister -->
+        <div>
+            <div class="section-label">Kinder & Geschwister</div>
+            <div class="row">
+                <div class="card" data-link="https://laby.net/@btwlinus">
+                    <div class="head" id="head-linus"></div>
+                    <div class="name">btwlinus</div>
+                    <div class="role">Der Bruder</div>
+                    <a class="laby-link" href="https://laby.net/@btwlinus" target="_blank">laby.net/@btwlinus</a>
+                </div>
+                <div class="card" data-link="https://laby.net/@tagwolf_abi">
+                    <div class="head" id="head-tagwolf"></div>
+                    <div class="name">tagwolf_abi</div>
+                    <div class="role">Der Sohn</div>
+                    <a class="laby-link" href="https://laby.net/@tagwolf_abi" target="_blank">laby.net/@tagwolf_abi</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="separator">▼</div>
+
+        <!-- Ehrenmitglieder -->
+        <div>
+            <div class="section-label">Ehrenmitglieder</div>
+            <div class="row">
+                <div class="card" data-link="https://laby.net/@Sabuayz">
+                    <div class="head" id="head-sabuazy"></div>
+                    <div class="name">Sabuayz</div>
+                    <div class="role">Der coole Onkel</div>
+                    <a class="laby-link" href="https://laby.net/@Sabuayz" target="_blank">laby.net/@Sabuazy</a>
+                </div>
+                <div class="card" data-link="https://laby.net/@dcue">
+                    <div class="head" id="head-dcue"></div>
+                    <div class="name">dcue</div>
+                    <div class="role">Der Pate</div>
+                    <a class="laby-link" href="https://laby.net/@dcue" target="_blank">laby.net/@dcue</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Minecraft Köpfe · laby.net Profile</footer>
+</div>
+
+<script>
+    // Mitglieder mit Namen und Kopf-ID
+    const members = [
+        { name: "Niload", headId: "head-niload" },
+        { name: "Arcticblack", headId: "head-arctic" },
+        { name: "btwlinus", headId: "head-linus" },
+        { name: "tagwolf_abi", headId: "head-tagwolf" },
+        { name: "Sabuazy", headId: "head-sabuazy" },
+        { name: "dcue", headId: "head-dcue" }
+    ];
+
+    // Minecraft Kopf laden
+    function loadHead(headElement, username) {
+        if (!headElement) return;
+        
+        const img = document.createElement('img');
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        img.alt = username;
+        
+        // Primäre Quelle: mc-heads
+        img.src = `https://mc-heads.net/avatar/${encodeURIComponent(username)}/90`;
+        
+        img.onerror = () => {
+            // Fallback: crafatar
+            img.src = `https://crafatar.com/avatars/${username}?size=90&overlay`;
+            img.onerror = () => {
+                // Wenn beides fehlschlägt: Buchstaben-Fallback
+                headElement.style.background = "#5a5a5a";
+                headElement.style.display = "flex";
+                headElement.style.alignItems = "center";
+                headElement.style.justifyContent = "center";
+                headElement.style.fontSize = "1.8rem";
+                headElement.style.fontWeight = "bold";
+                headElement.style.color = "#ccc";
+                while (headElement.firstChild) headElement.removeChild(headElement.firstChild);
+                headElement.appendChild(document.createTextNode(username.charAt(0).toUpperCase()));
+                return;
+            };
+        };
+        
+        // Alten Inhalt leeren und neues Bild einfügen
+        while (headElement.firstChild) headElement.removeChild(headElement.firstChild);
+        headElement.appendChild(img);
+        headElement.style.background = "";
+        headElement.style.display = "block";
+    }
+
+    // Alle Köpfe rendern
+    members.forEach(member => {
+        const headDiv = document.getElementById(member.headId);
+        if (headDiv) {
+            loadHead(headDiv, member.name);
+        }
+    });
+
+    // Klick auf gesamte Karte öffnet laby.net Link (außer wenn direkt auf Link geklickt)
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            // Verhindert doppelten Aufruf, wenn der Link selbst geklickt wurde
+            if (e.target.closest('.laby-link')) return;
+            const link = card.querySelector('.laby-link');
+            if (link && link.href) {
+                window.open(link.href, '_blank');
+            }
+        });
+    });
+</script>
+</body>
+</html>
